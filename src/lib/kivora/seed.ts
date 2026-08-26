@@ -130,11 +130,25 @@ const demoEvents: MeetingEvent[] = [
   ev(m1, "screen_share_started", 300, zoom, { title: "Multi-cloud deployment topology" }),
   ev(m1, "attendee_joined", 420, zoom, {}, "Sofia Duarte"),
   ev(m1, "hand_raised", 640, zoom, {}, "Marco Silveira"),
-  ev(m1, "question_submitted", 660, zoom, { text: "How do you handle regional failover for Node.js workers?" }, "Marco Silveira"),
+  ev(
+    m1,
+    "question_submitted",
+    660,
+    zoom,
+    { text: "How do you handle regional failover for Node.js workers?" },
+    "Marco Silveira",
+  ),
   ev(m1, "question_answered", 720, zoom, {}, "Vikram Rao"),
   ev(m1, "chat_sent", 780, zoom, { text: "Link to the architecture diagram please" }, "Iris Chen"),
   ev(m1, "attendee_joined", 900, zoom, {}, "Ben Okafor"),
-  ev(m1, "question_submitted", 980, zoom, { text: "Is data residency configurable per environment?" }, "Ben Okafor"),
+  ev(
+    m1,
+    "question_submitted",
+    980,
+    zoom,
+    { text: "Is data residency configurable per environment?" },
+    "Ben Okafor",
+  ),
   ev(m1, "resource_clicked", 1040, zoom, { resource: "Multi-cloud architecture PDF" }, "Iris Chen"),
   ev(m1, "reaction_sent", 1180, zoom, { reaction: "thumbs_up" }, "Dana Whitfield"),
   ev(m1, "attendee_rejoined", 1320, zoom, {}, "Iris Chen"),
@@ -142,13 +156,34 @@ const demoEvents: MeetingEvent[] = [
   ev(m1, "chat_sent", 1560, zoom, { text: "Can we see the annual pricing tiers?" }, "Tom Kearns"),
   ev(m1, "screen_share_ended", 1680, zoom, {}),
   ev(m1, "screen_share_started", 1700, zoom, { title: "Pricing and packaging" }),
-  ev(m1, "question_submitted", 1760, zoom, { text: "What is included in the platform tier?" }, "Tom Kearns"),
+  ev(
+    m1,
+    "question_submitted",
+    1760,
+    zoom,
+    { text: "What is included in the platform tier?" },
+    "Tom Kearns",
+  ),
   ev(m1, "technical_issue", 1740, zoom, { kind: "audio_dropout" }),
   ev(m1, "resource_clicked", 1980, zoom, { resource: "Pricing sheet" }, "Tom Kearns"),
-  ev(m1, "chat_sent", 2100, zoom, { text: "Sending our security questionnaire after this" }, "Ben Okafor"),
+  ev(
+    m1,
+    "chat_sent",
+    2100,
+    zoom,
+    { text: "Sending our security questionnaire after this" },
+    "Ben Okafor",
+  ),
   ev(m1, "hand_raised", 2210, zoom, {}, "Dana Whitfield"),
   ev(m1, "reaction_sent", 2400, zoom, { reaction: "clap" }, "Sofia Duarte"),
-  ev(m1, "resource_clicked", 2520, zoom, { resource: "Follow-up call scheduling link" }, "Dana Whitfield"),
+  ev(
+    m1,
+    "resource_clicked",
+    2520,
+    zoom,
+    { resource: "Follow-up call scheduling link" },
+    "Dana Whitfield",
+  ),
   ev(m1, "screen_share_ended", 2600, zoom, {}),
 ];
 
@@ -167,18 +202,30 @@ for (let i = 0; i < 118; i++) {
   const t = i < 74 ? 1320 + Math.floor((i / 74) * 720) : Math.floor((i / 118) * 3400);
   webinarEvents.push(ev(m2, "chat_sent", t, webinar, { text: `Attendee chat message #${i + 1}` }));
 }
-for (let i = 0; i < 132; i++) webinarEvents.push(ev(m2, "poll_submitted", 620 + (i % 40) * 3, webinar, { poll: 1 }));
-for (let i = 0; i < 104; i++) webinarEvents.push(ev(m2, "poll_submitted", 2120 + (i % 40) * 3, webinar, { poll: 2 }));
-for (let i = 0; i < 46; i++) webinarEvents.push(ev(m2, "question_submitted", 2400 + i * 22, webinar, { text: `Q&A submission #${i + 1}` }));
-for (let i = 0; i < 29; i++) webinarEvents.push(ev(m2, "question_answered", 2500 + i * 30, webinar, {}));
-for (let i = 0; i < 61; i++) webinarEvents.push(ev(m2, "reaction_sent", 200 + i * 45, webinar, { reaction: "thumbs_up" }));
+for (let i = 0; i < 132; i++)
+  webinarEvents.push(ev(m2, "poll_submitted", 620 + (i % 40) * 3, webinar, { poll: 1 }));
+for (let i = 0; i < 104; i++)
+  webinarEvents.push(ev(m2, "poll_submitted", 2120 + (i % 40) * 3, webinar, { poll: 2 }));
+for (let i = 0; i < 46; i++)
+  webinarEvents.push(
+    ev(m2, "question_submitted", 2400 + i * 22, webinar, { text: `Q&A submission #${i + 1}` }),
+  );
+for (let i = 0; i < 29; i++)
+  webinarEvents.push(ev(m2, "question_answered", 2500 + i * 30, webinar, {}));
+for (let i = 0; i < 61; i++)
+  webinarEvents.push(ev(m2, "reaction_sent", 200 + i * 45, webinar, { reaction: "thumbs_up" }));
 for (let i = 0; i < 88; i++)
   webinarEvents.push(
-    ev(m2, "resource_clicked", 1860 + (i % 30) * 8, webinar, { resource: "Deployment checklist CTA" }),
+    ev(m2, "resource_clicked", 1860 + (i % 30) * 8, webinar, {
+      resource: "Deployment checklist CTA",
+    }),
   );
 for (let i = 0; i < 34; i++)
-  webinarEvents.push(ev(m2, "resource_clicked", 3000 + i * 12, webinar, { resource: "Book a technical review" }));
-for (let i = 0; i < 62; i++) webinarEvents.push(ev(m2, "attendee_left", 2600 + i * 15, webinar, { phase: "extended Q&A" }));
+  webinarEvents.push(
+    ev(m2, "resource_clicked", 3000 + i * 12, webinar, { resource: "Book a technical review" }),
+  );
+for (let i = 0; i < 62; i++)
+  webinarEvents.push(ev(m2, "attendee_left", 2600 + i * 15, webinar, { phase: "extended Q&A" }));
 
 const sprintEvents: MeetingEvent[] = [
   ev(m3, "attendee_joined", 0, meet, {}, "Lena Brandt"),
@@ -248,35 +295,217 @@ function seg(
 }
 
 export const seedTranscript: TranscriptSegment[] = [
-  seg(m1, 40, 58, "Speaker 2", "Thanks for making time. Today we'll walk through the multi-cloud deployment model and then pricing.", 0.96),
-  seg(m1, 300, 322, "Speaker 1", "This is the topology: Node.js workers deployed across two providers with a shared control plane.", 0.95),
-  seg(m1, 655, 672, "Speaker 4", "How do you handle regional failover for the Node.js workers if a whole region goes down?", 0.94),
-  seg(m1, 690, 726, "Speaker 1", "Failover is DNS plus health-check based. We drain the region and re-schedule workers in the standby region.", 0.92),
-  seg(m1, 975, 992, "Speaker 6", "Is data residency configurable per environment, or is it a single account-level setting?", 0.93),
-  seg(m1, 1000, 1032, "Speaker 1", "It is per environment. You pin each environment to a region and the control plane respects that pin.", 0.91),
-  seg(m1, 1560, 1578, "Speaker 6", "Before we go further, the annual pricing tiers will matter for our procurement review.", 0.9),
-  seg(m1, 1755, 1782, "Speaker 6", "Honestly the platform tier looks expensive compared with what we run today on our own Kubernetes.", 0.89),
-  seg(m1, 1790, 1830, "Speaker 2", "That's fair. Most teams compare it against the engineering time spent maintaining that cluster.", 0.92),
-  seg(m1, 2058, 2076, "Speaker 3", "We would need SSO with our identity provider before any rollout beyond the pilot team.", 0.94),
-  seg(m1, 2210, 2232, "Speaker 3", "If the architecture holds up, we want to move on this in the next quarter.", 0.9),
-  seg(m1, 2058 + 200, 2058 + 226, "Speaker 5", "Can you also confirm the log retention limits? That was a blocker for us last time.", 0.88),
-  seg(m1, 2418, 2426, "Speaker 1", "I'll send you the multi-cloud architecture document after this call.", 0.93),
-  seg(m1, 2460, 2488, "Speaker 3", "Let's book a technical deep-dive call with our platform team next week.", 0.95),
-  seg(m1, 2520, 2544, "Speaker 2", "I'll set that up and include the pricing sheet with annual tiers.", 0.94),
+  seg(
+    m1,
+    40,
+    58,
+    "Speaker 2",
+    "Thanks for making time. Today we'll walk through the multi-cloud deployment model and then pricing.",
+    0.96,
+  ),
+  seg(
+    m1,
+    300,
+    322,
+    "Speaker 1",
+    "This is the topology: Node.js workers deployed across two providers with a shared control plane.",
+    0.95,
+  ),
+  seg(
+    m1,
+    655,
+    672,
+    "Speaker 4",
+    "How do you handle regional failover for the Node.js workers if a whole region goes down?",
+    0.94,
+  ),
+  seg(
+    m1,
+    690,
+    726,
+    "Speaker 1",
+    "Failover is DNS plus health-check based. We drain the region and re-schedule workers in the standby region.",
+    0.92,
+  ),
+  seg(
+    m1,
+    975,
+    992,
+    "Speaker 6",
+    "Is data residency configurable per environment, or is it a single account-level setting?",
+    0.93,
+  ),
+  seg(
+    m1,
+    1000,
+    1032,
+    "Speaker 1",
+    "It is per environment. You pin each environment to a region and the control plane respects that pin.",
+    0.91,
+  ),
+  seg(
+    m1,
+    1560,
+    1578,
+    "Speaker 6",
+    "Before we go further, the annual pricing tiers will matter for our procurement review.",
+    0.9,
+  ),
+  seg(
+    m1,
+    1755,
+    1782,
+    "Speaker 6",
+    "Honestly the platform tier looks expensive compared with what we run today on our own Kubernetes.",
+    0.89,
+  ),
+  seg(
+    m1,
+    1790,
+    1830,
+    "Speaker 2",
+    "That's fair. Most teams compare it against the engineering time spent maintaining that cluster.",
+    0.92,
+  ),
+  seg(
+    m1,
+    2058,
+    2076,
+    "Speaker 3",
+    "We would need SSO with our identity provider before any rollout beyond the pilot team.",
+    0.94,
+  ),
+  seg(
+    m1,
+    2210,
+    2232,
+    "Speaker 3",
+    "If the architecture holds up, we want to move on this in the next quarter.",
+    0.9,
+  ),
+  seg(
+    m1,
+    2058 + 200,
+    2058 + 226,
+    "Speaker 5",
+    "Can you also confirm the log retention limits? That was a blocker for us last time.",
+    0.88,
+  ),
+  seg(
+    m1,
+    2418,
+    2426,
+    "Speaker 1",
+    "I'll send you the multi-cloud architecture document after this call.",
+    0.93,
+  ),
+  seg(
+    m1,
+    2460,
+    2488,
+    "Speaker 3",
+    "Let's book a technical deep-dive call with our platform team next week.",
+    0.95,
+  ),
+  seg(
+    m1,
+    2520,
+    2544,
+    "Speaker 2",
+    "I'll set that up and include the pricing sheet with annual tiers.",
+    0.94,
+  ),
 
-  seg(m2, 60, 92, "Speaker 1", "Welcome everyone. Today is about scaling Node.js apps without rewriting them.", 0.96),
+  seg(
+    m2,
+    60,
+    92,
+    "Speaker 1",
+    "Welcome everyone. Today is about scaling Node.js apps without rewriting them.",
+    0.96,
+  ),
   seg(m2, 600, 628, "Speaker 1", "First poll: how do you deploy Node.js today?", 0.95),
-  seg(m2, 1350, 1392, "Speaker 2", "In the case study, the team cut p95 latency by moving session state out of the process.", 0.93),
-  seg(m2, 1860, 1888, "Speaker 1", "The deployment checklist is linked in the resources panel, grab it now.", 0.94),
-  seg(m2, 2400, 2436, "Speaker 2", "We'll take the rest of the questions live, this may run long.", 0.91),
-  seg(m2, 3200, 3232, "Speaker 1", "We will publish the recording and the checklist to everyone who registered.", 0.95),
+  seg(
+    m2,
+    1350,
+    1392,
+    "Speaker 2",
+    "In the case study, the team cut p95 latency by moving session state out of the process.",
+    0.93,
+  ),
+  seg(
+    m2,
+    1860,
+    1888,
+    "Speaker 1",
+    "The deployment checklist is linked in the resources panel, grab it now.",
+    0.94,
+  ),
+  seg(
+    m2,
+    2400,
+    2436,
+    "Speaker 2",
+    "We'll take the rest of the questions live, this may run long.",
+    0.91,
+  ),
+  seg(
+    m2,
+    3200,
+    3232,
+    "Speaker 1",
+    "We will publish the recording and the checklist to everyone who registered.",
+    0.95,
+  ),
 
-  seg(m3, 120, 152, "Speaker 1", "Sprint 42 review. Let's confirm what shipped and what carries over.", 0.95),
-  seg(m3, 620, 654, "Speaker 2", "The queue refactor is merged. We decided to keep the old consumer behind a flag for one sprint.", 0.94),
-  seg(m3, 1120, 1150, "Speaker 3", "Decision: we ship the billing export in 42.1 and hold the dashboard redesign.", 0.95),
-  seg(m3, 1410, 1444, "Speaker 4", "Omar will finish the regression suite for the export path by Friday.", 0.92),
-  seg(m3, 1600, 1636, "Speaker 1", "Open question: who owns the migration runbook? We did not resolve that today.", 0.9),
-  seg(m3, 1740, 1768, "Speaker 1", "Risk: if the flag stays past sprint 43 we carry two consumers in production.", 0.91),
+  seg(
+    m3,
+    120,
+    152,
+    "Speaker 1",
+    "Sprint 42 review. Let's confirm what shipped and what carries over.",
+    0.95,
+  ),
+  seg(
+    m3,
+    620,
+    654,
+    "Speaker 2",
+    "The queue refactor is merged. We decided to keep the old consumer behind a flag for one sprint.",
+    0.94,
+  ),
+  seg(
+    m3,
+    1120,
+    1150,
+    "Speaker 3",
+    "Decision: we ship the billing export in 42.1 and hold the dashboard redesign.",
+    0.95,
+  ),
+  seg(
+    m3,
+    1410,
+    1444,
+    "Speaker 4",
+    "Omar will finish the regression suite for the export path by Friday.",
+    0.92,
+  ),
+  seg(
+    m3,
+    1600,
+    1636,
+    "Speaker 1",
+    "Open question: who owns the migration runbook? We did not resolve that today.",
+    0.9,
+  ),
+  seg(
+    m3,
+    1740,
+    1768,
+    "Speaker 1",
+    "Risk: if the flag stays past sprint 43 we carry two consumers in production.",
+    0.91,
+  ),
 ];
 
 /* ------------------------------------------------------------------ */
@@ -297,63 +526,244 @@ function insight(
 
 export const seedInsights: MeetingInsight[] = [
   insight(m1, "topic", "Multi-cloud Node.js deployment topology", [
-    { start: 300, end: 322, speakerLabel: "Speaker 1", quote: "This is the topology: Node.js workers deployed across two providers with a shared control plane.", confidence: 0.95, model: MODEL_TAG },
+    {
+      start: 300,
+      end: 322,
+      speakerLabel: "Speaker 1",
+      quote:
+        "This is the topology: Node.js workers deployed across two providers with a shared control plane.",
+      confidence: 0.95,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m1, "topic", "Pricing and packaging tiers", [
-    { start: 1560, end: 1578, speakerLabel: "Speaker 6", quote: "the annual pricing tiers will matter for our procurement review", confidence: 0.9, model: MODEL_TAG },
+    {
+      start: 1560,
+      end: 1578,
+      speakerLabel: "Speaker 6",
+      quote: "the annual pricing tiers will matter for our procurement review",
+      confidence: 0.9,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m1, "question", "How is regional failover handled for Node.js workers?", [
-    { start: 655, end: 672, speakerLabel: "Speaker 4", quote: "How do you handle regional failover for the Node.js workers if a whole region goes down?", confidence: 0.94, model: MODEL_TAG },
+    {
+      start: 655,
+      end: 672,
+      speakerLabel: "Speaker 4",
+      quote:
+        "How do you handle regional failover for the Node.js workers if a whole region goes down?",
+      confidence: 0.94,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m1, "question", "Is data residency configurable per environment?", [
-    { start: 975, end: 992, speakerLabel: "Speaker 6", quote: "Is data residency configurable per environment, or is it a single account-level setting?", confidence: 0.93, model: MODEL_TAG },
+    {
+      start: 975,
+      end: 992,
+      speakerLabel: "Speaker 6",
+      quote:
+        "Is data residency configurable per environment, or is it a single account-level setting?",
+      confidence: 0.93,
+      model: MODEL_TAG,
+    },
   ]),
-  insight(m1, "question", "What are the log retention limits?", [
-    { start: 2258, end: 2284, speakerLabel: "Speaker 5", quote: "Can you also confirm the log retention limits? That was a blocker for us last time.", confidence: 0.88, model: MODEL_TAG },
-  ], { needsReview: true }),
+  insight(
+    m1,
+    "question",
+    "What are the log retention limits?",
+    [
+      {
+        start: 2258,
+        end: 2284,
+        speakerLabel: "Speaker 5",
+        quote:
+          "Can you also confirm the log retention limits? That was a blocker for us last time.",
+        confidence: 0.88,
+        model: MODEL_TAG,
+      },
+    ],
+    { needsReview: true },
+  ),
   insight(m1, "objection", "Platform tier perceived as expensive versus self-managed Kubernetes", [
-    { start: 1755, end: 1782, speakerLabel: "Speaker 6", quote: "the platform tier looks expensive compared with what we run today on our own Kubernetes", confidence: 0.89, model: MODEL_TAG },
+    {
+      start: 1755,
+      end: 1782,
+      speakerLabel: "Speaker 6",
+      quote:
+        "the platform tier looks expensive compared with what we run today on our own Kubernetes",
+      confidence: 0.89,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m1, "feature_request", "SSO with the customer identity provider before broader rollout", [
-    { start: 2058, end: 2076, speakerLabel: "Speaker 3", quote: "We would need SSO with our identity provider before any rollout beyond the pilot team.", confidence: 0.94, model: MODEL_TAG },
+    {
+      start: 2058,
+      end: 2076,
+      speakerLabel: "Speaker 3",
+      quote:
+        "We would need SSO with our identity provider before any rollout beyond the pilot team.",
+      confidence: 0.94,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m1, "next_step_signal", "Explicit request for a technical follow-up call", [
-    { start: 2460, end: 2488, speakerLabel: "Speaker 3", quote: "Let's book a technical deep-dive call with our platform team next week.", confidence: 0.95, model: MODEL_TAG },
+    {
+      start: 2460,
+      end: 2488,
+      speakerLabel: "Speaker 3",
+      quote: "Let's book a technical deep-dive call with our platform team next week.",
+      confidence: 0.95,
+      model: MODEL_TAG,
+    },
   ]),
-  insight(m1, "action_item", "Send Acme the multi-cloud architecture document.", [
-    { start: 2418, end: 2426, speakerLabel: "Speaker 1", quote: "I'll send you the multi-cloud architecture document after this call.", confidence: 0.93, model: MODEL_TAG },
-  ], { owner: "Vikram", dueDate: "2026-08-21" }),
-  insight(m1, "action_item", "Schedule the technical deep-dive call and include annual pricing tiers.", [
-    { start: 2520, end: 2544, speakerLabel: "Speaker 2", quote: "I'll set that up and include the pricing sheet with annual tiers.", confidence: 0.94, model: MODEL_TAG },
-  ], { owner: "Priya", dueDate: "2026-08-24" }),
-  insight(m1, "risk", "Security questionnaire is a gating step before rollout", [
-    { start: 2100, end: 2112, speakerLabel: "Speaker 6", quote: "Sending our security questionnaire after this", confidence: 0.82, model: MODEL_TAG },
-  ], { needsReview: true }),
+  insight(
+    m1,
+    "action_item",
+    "Send Acme the multi-cloud architecture document.",
+    [
+      {
+        start: 2418,
+        end: 2426,
+        speakerLabel: "Speaker 1",
+        quote: "I'll send you the multi-cloud architecture document after this call.",
+        confidence: 0.93,
+        model: MODEL_TAG,
+      },
+    ],
+    { owner: "Vikram", dueDate: "2026-08-21" },
+  ),
+  insight(
+    m1,
+    "action_item",
+    "Schedule the technical deep-dive call and include annual pricing tiers.",
+    [
+      {
+        start: 2520,
+        end: 2544,
+        speakerLabel: "Speaker 2",
+        quote: "I'll set that up and include the pricing sheet with annual tiers.",
+        confidence: 0.94,
+        model: MODEL_TAG,
+      },
+    ],
+    { owner: "Priya", dueDate: "2026-08-24" },
+  ),
+  insight(
+    m1,
+    "risk",
+    "Security questionnaire is a gating step before rollout",
+    [
+      {
+        start: 2100,
+        end: 2112,
+        speakerLabel: "Speaker 6",
+        quote: "Sending our security questionnaire after this",
+        confidence: 0.82,
+        model: MODEL_TAG,
+      },
+    ],
+    { needsReview: true },
+  ),
 
   insight(m2, "topic", "Moving session state out of the Node.js process", [
-    { start: 1350, end: 1392, speakerLabel: "Speaker 2", quote: "the team cut p95 latency by moving session state out of the process", confidence: 0.93, model: MODEL_TAG },
+    {
+      start: 1350,
+      end: 1392,
+      speakerLabel: "Speaker 2",
+      quote: "the team cut p95 latency by moving session state out of the process",
+      confidence: 0.93,
+      model: MODEL_TAG,
+    },
   ]),
-  insight(m2, "action_item", "Publish the recording and deployment checklist to all registrants.", [
-    { start: 3200, end: 3232, speakerLabel: "Speaker 1", quote: "We will publish the recording and the checklist to everyone who registered.", confidence: 0.95, model: MODEL_TAG },
-  ], { owner: "Ana", dueDate: "2026-08-22" }),
+  insight(
+    m2,
+    "action_item",
+    "Publish the recording and deployment checklist to all registrants.",
+    [
+      {
+        start: 3200,
+        end: 3232,
+        speakerLabel: "Speaker 1",
+        quote: "We will publish the recording and the checklist to everyone who registered.",
+        confidence: 0.95,
+        model: MODEL_TAG,
+      },
+    ],
+    { owner: "Ana", dueDate: "2026-08-22" },
+  ),
   insight(m2, "question", "Extended Q&A ran past the scheduled end", [
-    { start: 2400, end: 2436, speakerLabel: "Speaker 2", quote: "We'll take the rest of the questions live, this may run long.", confidence: 0.91, model: MODEL_TAG },
+    {
+      start: 2400,
+      end: 2436,
+      speakerLabel: "Speaker 2",
+      quote: "We'll take the rest of the questions live, this may run long.",
+      confidence: 0.91,
+      model: MODEL_TAG,
+    },
   ]),
 
   insight(m3, "decision", "Ship the billing export in 42.1 and hold the dashboard redesign.", [
-    { start: 1120, end: 1150, speakerLabel: "Speaker 3", quote: "Decision: we ship the billing export in 42.1 and hold the dashboard redesign.", confidence: 0.95, model: MODEL_TAG },
+    {
+      start: 1120,
+      end: 1150,
+      speakerLabel: "Speaker 3",
+      quote: "Decision: we ship the billing export in 42.1 and hold the dashboard redesign.",
+      confidence: 0.95,
+      model: MODEL_TAG,
+    },
   ]),
   insight(m3, "decision", "Keep the old queue consumer behind a feature flag for one sprint.", [
-    { start: 620, end: 654, speakerLabel: "Speaker 2", quote: "We decided to keep the old consumer behind a flag for one sprint.", confidence: 0.94, model: MODEL_TAG },
+    {
+      start: 620,
+      end: 654,
+      speakerLabel: "Speaker 2",
+      quote: "We decided to keep the old consumer behind a flag for one sprint.",
+      confidence: 0.94,
+      model: MODEL_TAG,
+    },
   ]),
-  insight(m3, "action_item", "Finish the regression suite for the export path.", [
-    { start: 1410, end: 1444, speakerLabel: "Speaker 4", quote: "Omar will finish the regression suite for the export path by Friday.", confidence: 0.92, model: MODEL_TAG },
-  ], { owner: "Omar", dueDate: "2026-08-21" }),
-  insight(m3, "question", "Unresolved: who owns the migration runbook?", [
-    { start: 1600, end: 1636, speakerLabel: "Speaker 1", quote: "Open question: who owns the migration runbook? We did not resolve that today.", confidence: 0.9, model: MODEL_TAG },
-  ], { needsReview: true }),
+  insight(
+    m3,
+    "action_item",
+    "Finish the regression suite for the export path.",
+    [
+      {
+        start: 1410,
+        end: 1444,
+        speakerLabel: "Speaker 4",
+        quote: "Omar will finish the regression suite for the export path by Friday.",
+        confidence: 0.92,
+        model: MODEL_TAG,
+      },
+    ],
+    { owner: "Omar", dueDate: "2026-08-21" },
+  ),
+  insight(
+    m3,
+    "question",
+    "Unresolved: who owns the migration runbook?",
+    [
+      {
+        start: 1600,
+        end: 1636,
+        speakerLabel: "Speaker 1",
+        quote: "Open question: who owns the migration runbook? We did not resolve that today.",
+        confidence: 0.9,
+        model: MODEL_TAG,
+      },
+    ],
+    { needsReview: true },
+  ),
   insight(m3, "risk", "Two queue consumers in production if the flag outlives sprint 43.", [
-    { start: 1740, end: 1768, speakerLabel: "Speaker 1", quote: "if the flag stays past sprint 43 we carry two consumers in production", confidence: 0.91, model: MODEL_TAG },
+    {
+      start: 1740,
+      end: 1768,
+      speakerLabel: "Speaker 1",
+      quote: "if the flag stays past sprint 43 we carry two consumers in production",
+      confidence: 0.91,
+      model: MODEL_TAG,
+    },
   ]),
 ];
 
@@ -456,7 +866,17 @@ export const seedJobs: ProcessingJob[] = [
     state: "completed",
     stage: "report",
     progress: 1,
-    completedStages: ["import", "audio_extract", "vad", "transcribe", "diarize", "index", "insights", "events", "report"],
+    completedStages: [
+      "import",
+      "audio_extract",
+      "vad",
+      "transcribe",
+      "diarize",
+      "index",
+      "insights",
+      "events",
+      "report",
+    ],
     backend: "metal_mlx",
     profile: "balanced_local",
     startedAt: Date.now() - 3_600_000,
@@ -470,7 +890,17 @@ export const seedJobs: ProcessingJob[] = [
     state: "completed",
     stage: "report",
     progress: 1,
-    completedStages: ["import", "audio_extract", "vad", "transcribe", "diarize", "index", "insights", "events", "report"],
+    completedStages: [
+      "import",
+      "audio_extract",
+      "vad",
+      "transcribe",
+      "diarize",
+      "index",
+      "insights",
+      "events",
+      "report",
+    ],
     backend: "metal_mlx",
     profile: "high_accuracy_local",
     startedAt: Date.now() - 7_200_000,
@@ -605,14 +1035,63 @@ export const seedPrivacy: PrivacyPreference = {
 };
 
 export const seedRetention: DataRetentionPolicy[] = [
-  { id: "ret_standard", name: "Standard (local)", keepRecordingDays: 30, keepTranscriptDays: 365, keepInsightsDays: 730, autoDelete: true },
-  { id: "ret_marketing", name: "Marketing webinars", keepRecordingDays: 90, keepTranscriptDays: 540, keepInsightsDays: 1095, autoDelete: true },
-  { id: "ret_minimal", name: "Minimal footprint", keepRecordingDays: 7, keepTranscriptDays: 90, keepInsightsDays: 180, autoDelete: true },
+  {
+    id: "ret_standard",
+    name: "Standard (local)",
+    keepRecordingDays: 30,
+    keepTranscriptDays: 365,
+    keepInsightsDays: 730,
+    autoDelete: true,
+  },
+  {
+    id: "ret_marketing",
+    name: "Marketing webinars",
+    keepRecordingDays: 90,
+    keepTranscriptDays: 540,
+    keepInsightsDays: 1095,
+    autoDelete: true,
+  },
+  {
+    id: "ret_minimal",
+    name: "Minimal footprint",
+    keepRecordingDays: 7,
+    keepTranscriptDays: 90,
+    keepInsightsDays: 180,
+    autoDelete: true,
+  },
 ];
 
 export const seedAudit: AuditLogEntry[] = [
-  { id: "aud_1", at: "2026-08-19T10:04:11Z", actor: "local user", action: "processing.completed", target: "Internal Product Sprint Review", detail: "Processed locally on Apple M3 Pro (Metal). No data left the device." },
-  { id: "aud_2", at: "2026-08-18T15:02:40Z", actor: "local user", action: "export.report", target: "Kloudbean Product Demo — Acme Digital", detail: "PDF report exported to ~/Documents." },
-  { id: "aud_3", at: "2026-08-12T17:20:02Z", actor: "local user", action: "cloudsync.enabled", target: "Scale Node.js Apps — Growth Webinar", detail: "Derived insights only; client-side encrypted with a customer-held key." },
-  { id: "aud_4", at: "2026-08-10T08:11:55Z", actor: "local user", action: "retention.delete", target: "Recording: kb-onboarding-jul.mp4", detail: "Auto-deleted by policy 'Minimal footprint' after 7 days." },
+  {
+    id: "aud_1",
+    at: "2026-08-19T10:04:11Z",
+    actor: "local user",
+    action: "processing.completed",
+    target: "Internal Product Sprint Review",
+    detail: "Processed locally on Apple M3 Pro (Metal). No data left the device.",
+  },
+  {
+    id: "aud_2",
+    at: "2026-08-18T15:02:40Z",
+    actor: "local user",
+    action: "export.report",
+    target: "Kloudbean Product Demo — Acme Digital",
+    detail: "PDF report exported to ~/Documents.",
+  },
+  {
+    id: "aud_3",
+    at: "2026-08-12T17:20:02Z",
+    actor: "local user",
+    action: "cloudsync.enabled",
+    target: "Scale Node.js Apps — Growth Webinar",
+    detail: "Derived insights only; client-side encrypted with a customer-held key.",
+  },
+  {
+    id: "aud_4",
+    at: "2026-08-10T08:11:55Z",
+    actor: "local user",
+    action: "retention.delete",
+    target: "Recording: kb-onboarding-jul.mp4",
+    detail: "Auto-deleted by policy 'Minimal footprint' after 7 days.",
+  },
 ];

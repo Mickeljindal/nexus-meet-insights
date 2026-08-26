@@ -9,18 +9,9 @@
 export type DataLocation = "local_only" | "encrypted_sync" | "cloud_recording";
 
 export type ProcessingProfileId =
-  | "private_cpu"
-  | "balanced_local"
-  | "high_accuracy_local"
-  | "live_assist"
-  | "cloud_assisted";
+  "private_cpu" | "balanced_local" | "high_accuracy_local" | "live_assist" | "cloud_assisted";
 
-export type MeetingKind =
-  | "sales_demo"
-  | "webinar"
-  | "customer_success"
-  | "internal"
-  | "training";
+export type MeetingKind = "sales_demo" | "webinar" | "customer_success" | "internal" | "training";
 
 export type ProcessingStage =
   | "import"
@@ -33,13 +24,7 @@ export type ProcessingStage =
   | "events"
   | "report";
 
-export type JobState =
-  | "queued"
-  | "running"
-  | "paused"
-  | "completed"
-  | "failed"
-  | "canceled";
+export type JobState = "queued" | "running" | "paused" | "completed" | "failed" | "canceled";
 
 export interface HardwareProfile {
   deviceName: string;
@@ -57,13 +42,7 @@ export interface HardwareProfile {
   detectionSource: "native" | "mocked";
 }
 
-export type InferenceBackend =
-  | "metal_mlx"
-  | "cuda"
-  | "directml"
-  | "rocm"
-  | "openvino"
-  | "cpu";
+export type InferenceBackend = "metal_mlx" | "cuda" | "directml" | "rocm" | "openvino" | "cpu";
 
 export interface Participant {
   id: string;
@@ -114,6 +93,12 @@ export interface TranscriptSegment {
   participantId?: string | undefined;
   text: string;
   confidence: number;
+  /**
+   * False when the transcript source reports no per-segment confidence (Google
+   * Meet captions, for example). The UI shows "not reported" rather than
+   * rendering `confidence` as if it were measured.
+   */
+  confidenceReported?: boolean | undefined;
   redacted?: boolean | undefined;
 }
 

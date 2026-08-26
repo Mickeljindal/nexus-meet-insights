@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Kivora for Google Meet",
+  "version": "0.1.0",
+  "description": "Live meeting intelligence for Google Meet. Transcript, decisions, action items and non-biometric engagement activity, processed in your browser.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "sidePanel", "tabs"],
+  "host_permissions": ["https://meet.google.com/*"],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content/observer.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Open Kivora live panel"
+  },
+  "side_panel": {
+    "default_path": "panel/index.html"
+  },
+  "options_page": "panel/index.html"
+}

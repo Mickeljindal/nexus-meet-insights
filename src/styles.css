@@ -1,17 +1,19 @@
 @import "tailwindcss" source(none);
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
+@theme {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -125,12 +127,8 @@
 }
 
 @utility surface {
-  background: linear-gradient(
-    180deg,
-    oklch(1 0 0 / 4%) 0%,
-    oklch(1 0 0 / 0%) 60%
-  ),
-  var(--color-card);
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 4%) 0%, oklch(1 0 0 / 0%) 60%), var(--color-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-panel);
@@ -146,4 +144,113 @@
 @utility num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Marketing pages get a wider, more dramatic field than the app shell. */
+@utility site-gradient {
+  background:
+    radial-gradient(1200px 620px at 12% -12%, oklch(0.63 0.19 285 / 20%), transparent 68%),
+    radial-gradient(900px 520px at 92% -4%, oklch(0.72 0.13 178 / 13%), transparent 68%),
+    radial-gradient(820px 520px at 50% 108%, oklch(0.66 0.17 330 / 10%), transparent 70%),
+    var(--color-background);
+}
+
+/* Faint grid used behind hero and diagram sections. */
+@utility grid-veil {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 78% 62% at 50% 40%, black 35%, transparent 78%);
+}
+
+@utility text-gradient {
+  background: linear-gradient(180deg, oklch(0.99 0.005 285) 12%, oklch(0.78 0.09 285) 96%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Light theme, scoped to the marketing site (Fireflies-style).        */
+/* Applied via .theme-light on the marketing shell root, so the app    */
+/* keeps its dark workspace look untouched.                            */
+/* ------------------------------------------------------------------ */
+.theme-light {
+  /* Fireflies-style: bright white, soft lavender tints, brand violet, warm gold
+     micro-accent. We override the --color-* tokens DIRECTLY (the variables the
+     utilities actually read) so the light theme cannot be ignored by the dark
+     :root defaults, regardless of variable indirection. */
+  --color-background: oklch(0.994 0.003 286);
+  --color-foreground: oklch(0.24 0.026 279);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.24 0.026 279);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.24 0.026 279);
+  --color-primary: oklch(0.535 0.22 283);
+  --color-primary-foreground: oklch(0.99 0.005 285);
+  --color-secondary: oklch(0.966 0.016 288);
+  --color-secondary-foreground: oklch(0.32 0.04 282);
+  --color-muted: oklch(0.966 0.016 288);
+  --color-muted-foreground: oklch(0.48 0.03 282);
+  --color-accent: oklch(0.95 0.03 286);
+  --color-accent-foreground: oklch(0.4 0.13 284);
+  --color-destructive: oklch(0.57 0.2 27);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-success: oklch(0.56 0.12 168);
+  --color-success-foreground: oklch(0.99 0 0);
+  --color-warning: oklch(0.78 0.15 82);
+  --color-warning-foreground: oklch(0.3 0.05 82);
+  --color-local: oklch(0.56 0.12 200);
+  --color-local-foreground: oklch(0.99 0 0);
+  --color-border: oklch(0.918 0.012 286);
+  --color-input: oklch(0.918 0.012 286);
+  --color-ring: oklch(0.535 0.22 283);
+  --color-sidebar: oklch(0.99 0.004 286);
+  --color-sidebar-foreground: oklch(0.24 0.026 279);
+  /* keep the raw tokens in sync for rules that read them (surface, gradients) */
+  --background: oklch(0.994 0.003 286);
+  --foreground: oklch(0.24 0.026 279);
+  --card: oklch(1 0 0);
+  --border: oklch(0.918 0.012 286);
+  --secondary: oklch(0.966 0.016 288);
+  --shadow-panel: 0 1px 2px oklch(0.3 0.04 282 / 6%), 0 24px 60px -28px oklch(0.32 0.08 282 / 30%);
+  --shadow-glow: 0 20px 60px -18px oklch(0.535 0.22 283 / 34%);
+  /* brand accents used via arbitrary values in the marketing pages */
+  --violet: oklch(0.535 0.22 283);
+  --violet-soft: oklch(0.95 0.035 286);
+  --gold: oklch(0.82 0.15 84);
+  --lav: oklch(0.966 0.016 288);
+  --ink: oklch(0.24 0.026 279);
+  color-scheme: light;
+}
+
+/* Panels on light: crisp white with a soft violet-tinted shadow. */
+.theme-light .surface,
+.theme-light.surface {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Flat, no gradients. Headline highlight is a solid brand violet. */
+.theme-light .text-gradient {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: oklch(0.535 0.22 283);
+}
+
+.theme-light .grid-veil {
+  background-image: none;
+}
+
+.theme-light .site-gradient,
+.theme-light.site-gradient {
+  background: var(--color-background);
+}
+
+/* Flat solid lavender panel (no gradient). */
+.mesh-warm {
+  background: var(--lav);
 }

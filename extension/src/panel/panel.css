@@ -1,0 +1,17 @@
+@import "../../../src/styles.css";
+
+/* The app's stylesheet only scans src/, so add the extension tree for classes
+   used exclusively by the side panel. */
+@source "../..";
+
+/* The side panel is a fixed narrow viewport rather than a page. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}

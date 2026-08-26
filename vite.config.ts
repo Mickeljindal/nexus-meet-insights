@@ -12,4 +12,13 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      watch: {
+        // The browser-extension bundle is a separate build target; watching it
+        // makes every `bun run build:extension` trigger spurious app reloads.
+        ignored: ["**/dist-extension/**"],
+      },
+    },
+  },
 });

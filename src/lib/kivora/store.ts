@@ -15,6 +15,7 @@ import {
   seedTranscript,
 } from "./seed";
 import { DEFAULT_WEIGHTS } from "./engagement";
+import type { ParsedLiveSession } from "./live-import";
 import type {
   AuditLogEntry,
   DataLocation,
@@ -146,7 +147,9 @@ function startTicker() {
   window.setInterval(() => {
     const running = state.jobs.filter((j) => j.state === "running");
     if (running.length === 0) {
-      set({ resource: { cpu: 14 + Math.round(Math.random() * 8), gpu: 5, ramGb: 3.0, latencyMs: 0 } });
+      set({
+        resource: { cpu: 14 + Math.round(Math.random() * 8), gpu: 5, ramGb: 3.0, latencyMs: 0 },
+      });
       return;
     }
     const threadFactor = state.limits.cpuThreads / state.limits.maxCpuThreads;
@@ -190,7 +193,10 @@ function startTicker() {
       jobs,
       resource: {
         cpu: Math.min(100, Math.round(38 + threadFactor * 45 + Math.random() * 8)),
-        gpu: state.backend === "cpu" ? 6 : Math.min(gpuCap, Math.round(gpuCap * 0.82 + Math.random() * 6)),
+        gpu:
+          state.backend === "cpu"
+            ? 6
+            : Math.min(gpuCap, Math.round(gpuCap * 0.82 + Math.random() * 6)),
         ramGb: Math.min(state.limits.ramCapGb, 5.4 + Math.random() * 2),
         latencyMs: 420 + Math.round(Math.random() * 260),
       },
@@ -231,7 +237,11 @@ export function restoreJobs() {
       const saved = JSON.parse(raw) as ProcessingJob[];
       if (Array.isArray(saved) && saved.length > 0) {
         set({
-          jobs: saved.map((j) => (j.state === "running" ? { ...j, state: "paused", message: "Resumable — paused after restart." } : j)),
+          jobs: saved.map((j) =>
+            j.state === "running"
+              ? { ...j, state: "paused", message: "Resumable — paused after restart." }
+              : j,
+          ),
         });
       }
     }
@@ -245,8 +255,16 @@ export function restoreJobs() {
 
 export const actions = {
   completeOnboarding(profile: ProcessingProfileId) {
-    set({ onboarded: true, activeProfile: profile, privacy: { ...state.privacy, consentAcknowledged: true } });
-    audit("onboarding.completed", "This device", `Consent acknowledged, profile set to ${profile}.`);
+    set({
+      onboarded: true,
+      activeProfile: profile,
+      privacy: { ...state.privacy, consentAcknowledged: true },
+    });
+    audit(
+      "onboarding.completed",
+      "This device",
+      `Consent acknowledged, profile set to ${profile}.`,
+    );
   },
 
   setProfile(profile: ProcessingProfileId) {
@@ -280,10 +298,15 @@ export const actions = {
       return { ok: false, reason: "Cloud sync is disabled in the Privacy Center." } as const;
     }
     if (location === "cloud_recording" && !state.privacy.syncRawRecording) {
-      return { ok: false, reason: "Raw recording upload requires a separate explicit confirmation." } as const;
+      return {
+        ok: false,
+        reason: "Raw recording upload requires a separate explicit confirmation.",
+      } as const;
     }
     set({
-      meetings: state.meetings.map((m) => (m.id === meetingId ? { ...m, dataLocation: location } : m)),
+      meetings: state.meetings.map((m) =>
+        m.id === meetingId ? { ...m, dataLocation: location } : m,
+      ),
     });
     const title = state.meetings.find((m) => m.id === meetingId)?.title ?? meetingId;
     audit("cloudsync.changed", title, `Data location set to ${location}.`);
@@ -295,7 +318,12 @@ export const actions = {
       models: state.models.map((m) => (m.id === modelId ? { ...m, installed: !m.installed } : m)),
     });
     const m = state.models.find((x) => x.id === modelId);
-    if (m) audit(m.installed ? "model.installed" : "model.deleted", m.name, `${m.sizeGb} GB, ${m.license}`);
+    if (m)
+      audit(
+        m.installed ? "model.installed" : "model.deleted",
+        m.name,
+        `${m.sizeGb} GB, ${m.license}`,
+      );
   },
 
   importMeeting(input: {
@@ -351,7 +379,11 @@ export const actions = {
       message: "Creating local encrypted meeting record",
     };
     set({ meetings: [meeting, ...state.meetings], jobs: [job, ...state.jobs] });
-    audit("import.local", meeting.title, "Imported from local disk; file path stays on this device.");
+    audit(
+      "import.local",
+      meeting.title,
+      "Imported from local disk; file path stays on this device.",
+    );
     startTicker();
     return meetingId;
   },
@@ -375,6 +407,29 @@ export const actions = {
     });
     persist();
     startTicker();
+  },
+
+  /**
+   * Adds a session captured by the browser extension. Re-importing the same
+   * session replaces it rather than creating a duplicate meeting, so the user
+   * can export again after confirming more cues.
+   */
+  ingestLiveSession(parsed: ParsedLiveSession) {
+    const { meeting, participants, events, transcript, insights } = parsed;
+    const id = meeting.id;
+    set({
+      meetings: [meeting, ...state.meetings.filter((m) => m.id !== id)],
+      participants: [...state.participants.filter((p) => p.meetingId !== id), ...participants],
+      events: [...state.events.filter((e) => e.meetingId !== id), ...events],
+      transcript: [...state.transcript.filter((t) => t.meetingId !== id), ...transcript],
+      insights: [...state.insights.filter((i) => i.meetingId !== id), ...insights],
+    });
+    audit(
+      "live.imported",
+      meeting.title,
+      `Imported from the Google Meet extension: ${transcript.length} segments, ${insights.length} insights.`,
+    );
+    return id;
   },
 
   deleteMeetingData(meetingId: string, scope: "recording" | "all") {

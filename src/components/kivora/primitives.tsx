@@ -77,18 +77,30 @@ export function Stat({
           <Icon
             className={cn(
               "size-4",
-              tone === "local" ? "text-local" : tone === "primary" ? "text-primary" : "text-muted-foreground",
+              tone === "local"
+                ? "text-local"
+                : tone === "primary"
+                  ? "text-primary"
+                  : "text-muted-foreground",
             )}
           />
         ) : null}
       </div>
-      <p className={cn("num mt-2 text-2xl font-semibold", tone === "local" && "text-local")}>{value}</p>
+      <p className={cn("num mt-2 text-2xl font-semibold", tone === "local" && "text-local")}>
+        {value}
+      </p>
       {hint ? <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
 
-export function DataLocationBadge({ location, className }: { location: DataLocation; className?: string }) {
+export function DataLocationBadge({
+  location,
+  className,
+}: {
+  location: DataLocation;
+  className?: string;
+}) {
   const map = {
     local_only: { icon: HardDrive, cls: "bg-local/12 text-local ring-local/30" },
     encrypted_sync: { icon: Lock, cls: "bg-primary/12 text-primary ring-primary/30" },
@@ -115,7 +127,14 @@ export function ScoreRing({ score, size = 96 }: { score: number; size?: number }
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--secondary)" strokeWidth="7" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="var(--secondary)"
+          strokeWidth="7"
+        />
         <circle
           cx={size / 2}
           cy={size / 2}

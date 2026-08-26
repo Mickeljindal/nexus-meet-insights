@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-extension
 dist-ssr
 .output
 .vinxi
@@ -19,6 +20,10 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+# Env / secrets (use Kloudbean dashboard env in production)
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

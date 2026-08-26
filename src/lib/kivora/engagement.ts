@@ -48,8 +48,7 @@ export function computeEngagementScore(input: {
   const retention = totalPossible > 0 ? clamp01(attended / totalPossible) : 0;
 
   const interactionEvents = events.filter((e) => INTERACTION_TYPES.has(e.eventType));
-  const perAttendee =
-    participants.length > 0 ? interactionEvents.length / participants.length : 0;
+  const perAttendee = participants.length > 0 ? interactionEvents.length / participants.length : 0;
   // 3 explicit interactions per attendee is treated as a fully interactive meeting.
   const interaction = clamp01(perAttendee / 3);
 

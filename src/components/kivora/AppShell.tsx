@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import {
-  Activity,
   Cpu,
   FolderDown,
   Gauge,
@@ -10,16 +9,19 @@ import {
   Radio,
   ShieldCheck,
   Boxes,
+  Puzzle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { restoreJobs, useKivora } from "@/lib/kivora/store";
 import { BACKEND_LABEL } from "@/lib/kivora/profiles";
+import { KivoraLogo } from "@/components/marketing/KivoraLogo";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/library", label: "Meeting library", icon: Library },
   { to: "/import", label: "Import & process", icon: FolderDown },
   { to: "/live", label: "Live Assist", icon: Radio },
+  { to: "/ingest", label: "Google Meet import", icon: Puzzle },
   { to: "/models", label: "Local models", icon: Boxes },
   { to: "/device", label: "Device & performance", icon: Gauge },
   { to: "/privacy", label: "Privacy Center", icon: ShieldCheck },
@@ -38,19 +40,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-gradient flex min-h-screen text-foreground">
       <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/80 backdrop-blur lg:flex">
-        <div className="flex items-center gap-2.5 px-5 py-5">
-          <div className="grid size-9 place-items-center rounded-lg bg-primary/15 ring-1 ring-primary/40">
-            <Activity className="size-4.5 text-primary" />
-          </div>
-          <div className="leading-tight">
+        <Link to="/" className="flex items-center gap-2.5 px-5 py-5">
+          <KivoraLogo className="h-8" />
+          <div className="sr-only leading-tight">
             <p className="text-sm font-semibold">Kivora</p>
             <p className="text-[11px] text-muted-foreground">Meeting intelligence</p>
           </div>
-        </div>
+        </Link>
 
         <nav className="flex flex-1 flex-col gap-0.5 px-2.5">
           {NAV.map((item) => {
-            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+            const active = pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}
@@ -97,22 +97,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-background/75 px-5 py-3 backdrop-blur lg:px-8">
           <div className="flex items-center gap-2 lg:hidden">
-            <Activity className="size-4 text-primary" />
-            <span className="text-sm font-semibold">Kivora</span>
+            <KivoraLogo className="h-6" />
           </div>
           <p className="hidden text-xs text-muted-foreground lg:block">
             Kivora turns meeting activity into clear next steps.
           </p>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-local/12 px-2.5 py-1 text-[11px] font-medium text-local ring-1 ring-local/30">
-              <span className="size-1.5 rounded-full bg-local" /> Local-first · no raw media uploaded
+              <span className="size-1.5 rounded-full bg-local" /> Local-first · no raw media
+              uploaded
             </span>
           </div>
         </header>
         <main className="min-w-0 flex-1 px-5 py-6 lg:px-8 lg:py-8">{children}</main>
         <nav className="sticky bottom-0 flex items-center justify-around border-t border-border bg-background/90 px-2 py-2 backdrop-blur lg:hidden">
           {NAV.slice(0, 5).map((item) => (
-            <Link key={item.to} to={item.to} className="grid place-items-center gap-0.5 px-2 text-muted-foreground [&.active]:text-primary">
+            <Link
+              key={item.to}
+              to={item.to}
+              className="grid place-items-center gap-0.5 px-2 text-muted-foreground [&.active]:text-primary"
+            >
               <item.icon className="size-4" />
               <span className="text-[10px]">{item.label.split(" ")[0]}</span>
             </Link>

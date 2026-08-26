@@ -31,7 +31,8 @@ export const Route = createFileRoute("/import")({
       { property: "og:title", content: "Process a recording on this device" },
       {
         property: "og:description",
-        content: "Local transcription, diarization, redaction and insight extraction with estimated resource impact.",
+        content:
+          "Local transcription, diarization, redaction and insight extraction with estimated resource impact.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -146,7 +147,10 @@ function ImportPage() {
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">{fileName}</p>
                   <p className="num truncate text-[11px] text-muted-foreground">
-                    {filePath} <span className="font-sans">(shown in the desktop app only, never in synced logs)</span>
+                    {filePath}{" "}
+                    <span className="font-sans">
+                      (shown in the desktop app only, never in synced logs)
+                    </span>
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-local/12 px-2.5 py-1 text-[11px] font-medium text-local ring-1 ring-local/30">
@@ -160,12 +164,19 @@ function ImportPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label htmlFor="title">Meeting title</Label>
-                <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Untitled meeting" />
+                <Input
+                  id="title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Untitled meeting"
+                />
               </div>
               <div className="grid gap-1.5">
                 <Label>Meeting type</Label>
                 <Select value={kind} onValueChange={(v) => setKind(v as Meeting["kind"])}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="sales_demo">Sales demo</SelectItem>
                     <SelectItem value="webinar">Webinar</SelectItem>
@@ -178,10 +189,21 @@ function ImportPage() {
               <div className="grid gap-1.5">
                 <Label>Language</Label>
                 <Select value={language} onValueChange={setLanguage}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
-                    {["English (en)", "German (de)", "Spanish (es)", "French (fr)", "Hindi (hi)", "Auto-detect"].map((l) => (
-                      <SelectItem key={l} value={l}>{l}</SelectItem>
+                    {[
+                      "English (en)",
+                      "German (de)",
+                      "Spanish (es)",
+                      "French (fr)",
+                      "Hindi (hi)",
+                      "Auto-detect",
+                    ].map((l) => (
+                      <SelectItem key={l} value={l}>
+                        {l}
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -189,7 +211,9 @@ function ImportPage() {
               <div className="grid gap-1.5">
                 <Label>Transcription model</Label>
                 <Select value={model} onValueChange={setModel}>
-                  <SelectTrigger><SelectValue placeholder="Select an installed model" /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select an installed model" />
+                  </SelectTrigger>
                   <SelectContent>
                     {models.map((m) => (
                       <SelectItem key={m.id} value={m.name} disabled={!m.installed}>
@@ -202,10 +226,16 @@ function ImportPage() {
               <div className="grid gap-1.5 sm:col-span-2">
                 <Label>Processing profile</Label>
                 <Select value={profile} onValueChange={(v) => setProfile(v as ProcessingProfileId)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     {PROFILES.filter((p) => p.id !== "live_assist").map((p) => (
-                      <SelectItem key={p.id} value={p.id} disabled={p.id === "cloud_assisted" && !privacy.cloudSyncEnabled}>
+                      <SelectItem
+                        key={p.id}
+                        value={p.id}
+                        disabled={p.id === "cloud_assisted" && !privacy.cloudSyncEnabled}
+                      >
                         {p.name} — {p.tagline}
                       </SelectItem>
                     ))}
@@ -216,15 +246,42 @@ function ImportPage() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {[
-                ["Speaker diarization", diarization, setDiarization, "Falls back to Speaker 1/2 labels if identity is unavailable."],
-                ["On-device PII redaction", pii, setPii, "Redacts configured identifiers before anything is stored."],
-                ["Local embeddings + search index", embeddings, setEmbeddings, "Vectors stay in the local store."],
-                ["Sync derived insights", sync, setSync, privacy.cloudSyncEnabled ? "Client-side encrypted; raw media excluded." : "Cloud sync is disabled in the Privacy Center."],
+                [
+                  "Speaker diarization",
+                  diarization,
+                  setDiarization,
+                  "Falls back to Speaker 1/2 labels if identity is unavailable.",
+                ],
+                [
+                  "On-device PII redaction",
+                  pii,
+                  setPii,
+                  "Redacts configured identifiers before anything is stored.",
+                ],
+                [
+                  "Local embeddings + search index",
+                  embeddings,
+                  setEmbeddings,
+                  "Vectors stay in the local store.",
+                ],
+                [
+                  "Sync derived insights",
+                  sync,
+                  setSync,
+                  privacy.cloudSyncEnabled
+                    ? "Client-side encrypted; raw media excluded."
+                    : "Cloud sync is disabled in the Privacy Center.",
+                ],
               ].map(([label, value, setter, hint]) => (
-                <label key={label as string} className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+                <label
+                  key={label as string}
+                  className="flex items-start justify-between gap-3 rounded-lg border border-border p-3"
+                >
                   <span>
                     <span className="block text-sm">{label as string}</span>
-                    <span className="block text-[11px] text-muted-foreground">{hint as string}</span>
+                    <span className="block text-[11px] text-muted-foreground">
+                      {hint as string}
+                    </span>
                   </span>
                   <Switch
                     checked={value as boolean}
@@ -238,17 +295,26 @@ function ImportPage() {
         </div>
 
         <div className="grid content-start gap-5">
-          <Panel title="Estimated local impact" description="Calculated from the detected hardware profile.">
+          <Panel
+            title="Estimated local impact"
+            description="Calculated from the detected hardware profile."
+          >
             <dl className="grid gap-2 text-sm">
               {[
                 ["Processing time", `~${estimate} min for a ${minutes} min recording`],
                 ["Backend", hardware.backend === "cpu" ? "CPU fallback" : hardware.gpuModel],
                 ["CPU threads", `${limits.cpuThreads} of ${limits.maxCpuThreads}`],
-                ["Peak RAM", `~${(profile === "high_accuracy_local" ? 9.2 : 5.6).toFixed(1)} GB (cap ${limits.ramCapGb} GB)`],
+                [
+                  "Peak RAM",
+                  `~${(profile === "high_accuracy_local" ? 9.2 : 5.6).toFixed(1)} GB (cap ${limits.ramCapGb} GB)`,
+                ],
                 ["Peak VRAM", vram === 0 ? "Not used" : `~${vram.toFixed(1)} GB`],
                 ["Disk written", "~180 MB (transcript, index, encrypted report)"],
               ].map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between gap-3 border-b border-border pb-2 last:border-0">
+                <div
+                  key={k}
+                  className="flex items-center justify-between gap-3 border-b border-border pb-2 last:border-0"
+                >
                   <dt className="text-muted-foreground">{k}</dt>
                   <dd className="num text-right text-xs">{v}</dd>
                 </div>

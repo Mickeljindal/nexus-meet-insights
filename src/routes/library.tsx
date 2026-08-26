@@ -22,7 +22,8 @@ export const Route = createFileRoute("/library")({
       { property: "og:title", content: "Kivora meeting library" },
       {
         property: "og:description",
-        content: "Local-first meeting records with engagement activity scores and data-location indicators.",
+        content:
+          "Local-first meeting records with engagement activity scores and data-location indicators.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,7 +50,9 @@ function LibraryPage() {
       .filter((m) =>
         query.trim() === ""
           ? true
-          : `${m.title} ${m.account} ${m.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()),
+          : `${m.title} ${m.account} ${m.tags.join(" ")}`
+              .toLowerCase()
+              .includes(query.toLowerCase()),
       )
       .map((m) => {
         const participants = state.participants.filter((p) => p.meetingId === m.id);
